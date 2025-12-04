@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.example.shellycontrol.app-merged_res-31:/drawable_ic_app_icon.xml.flat",
+        "source": "com.example.shellycontrol.app-main-33:/drawable/ic_app_icon.xml"
+    },
+    {
+        "merged": "com.example.shellycontrol.app-merged_res-31:/layout_activity_main.xml.flat",
+        "source": "com.example.shellycontrol.app-main-33:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.shellycontrol.app-merged_res-31:/layout_item_device.xml.flat",
+        "source": "com.example.shellycontrol.app-main-33:/layout/item_device.xml"
+    },
+    {
+        "merged": "com.example.shellycontrol.app-merged_res-31:/layout_activity_add_device.xml.flat",
+        "source": "com.example.shellycontrol.app-main-33:/layout/activity_add_device.xml"
+    }
+]
