@@ -1,64 +1,89 @@
 package com.example.shellycontrol
 
+import android.content.ContentValues
 import android.content.Context
+import android.database.sqlite.SQLiteDatabase
 import com.example.shellycontrol.models.ShellyDevice
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
-import java.io.File
-import java.io.FileReader
-import java.io.FileWriter
 
 class DeviceRepository(private val context: Context) {
 
-    private val gson = Gson()
-    private val fileName = "shelly_devices.json"
+    private val dbName: String = "devices.db"
 
-    fun getDevices(): List<ShellyDevice> {
-        val file = File(context.filesDir, fileName)
-        if (!file.exists()) {
-            return emptyList()
-        }
-        return try {
-            val type = object : TypeToken<List<ShellyDevice>>() {}.type
-            val reader = FileReader(file)
-            val devices: List<ShellyDevice> = gson.fromJson(reader, type)
-            reader.close()
-            devices
-        } catch (e: Exception) {
-            e.printStackTrace()
-            emptyList()
-        }
+    fun dbInit() {
+        val conn: SQLiteDatabase = context.openOrCreateDatabase(dbName, Context.MODE_PRIVATE, null)
+
+        conn.execSQL("""
+            CREATE TABLE IF NOT EXISTS devices (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                ip TEXT NOT NULL,
+                port TEXT NOT NULL,
+                isOn BOOLEAN DEFAULT false
+            );
+        """)
+
+        conn.close()
     }
 
-    fun addDevice(device: ShellyDevice) {
-        val devices = getDevices().toMutableList()
-        devices.add(device)
-        saveDevices(devices)
+    fun getDevices(): List<ShellyDevice> {
+        val conn: SQLiteDatabase = context.openOrCreateDatabase(dbName, Context.MODE_PRIVATE, null)
+        val devices = mutableListOf<ShellyDevice>()
+
+        val cursor = conn.rawQuery("SELECT * FROM devices", null)
+
+        cursor.use { c ->
+            while (c.moveToNext()) {
+                devices.add(ShellyDevice(
+                    id = c.getString(c.getColumnIndexOrThrow("id")),
+                    name = c.getString(c.getColumnIndexOrThrow("name")),
+                    ipAddress = c.getString(c.getColumnIndexOrThrow("ip")),
+                    port = c.getInt(c.getColumnIndexOrThrow("port")),
+                    isOn = c.getInt(c.getColumnIndexOrThrow("isOn")) == 1,
+                ))
+            }
+        }
+        conn.close()
+        return devices
+    }
+
+    fun addDevice(device: ShellyDevice): Boolean {
+        val conn: SQLiteDatabase = context.openOrCreateDatabase(dbName, Context.MODE_PRIVATE, null)
+
+        val cursor = conn.rawQuery("SELECT 1 FROM devices WHERE ip = ?", arrayOf(device.ipAddress))
+        val exists = cursor.moveToFirst()
+        cursor.close()
+
+        if (exists) {
+            conn.close()
+            return false
+        }
+
+        val values = ContentValues().apply {
+            put("name", device.name)
+            put("ip", device.ipAddress)
+            put("port", device.port)
+        }
+
+        conn.insert("devices", null, values)
+        conn.close()
+        return true
     }
 
     fun updateDevice(device: ShellyDevice) {
-        val devices = getDevices().toMutableList()
-        val index = devices.indexOfFirst { it.id == device.id }
-        if (index != -1) {
-            devices[index] = device
-            saveDevices(devices)
+        val conn: SQLiteDatabase = context.openOrCreateDatabase(dbName, Context.MODE_PRIVATE, null)
+
+        val values = ContentValues().apply {
+            put("isOn", if (device.isOn) 1 else 0)
         }
+
+        conn.update("devices", values, "id = ?", arrayOf(device.id))
+        conn.close()
     }
 
-    fun deleteDevice(deviceId: String) {
-        val devices = getDevices().toMutableList()
-        devices.removeAll { it.id == deviceId }
-        saveDevices(devices)
-    }
-
-    private fun saveDevices(devices: List<ShellyDevice>) {
-        val file = File(context.filesDir, fileName)
-        try {
-            val writer = FileWriter(file)
-            gson.toJson(devices, writer)
-            writer.close()
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+    fun deleteDevice(device: ShellyDevice): Boolean {
+        val conn: SQLiteDatabase = context.openOrCreateDatabase(dbName, Context.MODE_PRIVATE, null)
+        val rowsDeleted = conn.delete("devices", "id = ?", arrayOf(device.id))
+        conn.close()
+        return rowsDeleted > 0
     }
 }

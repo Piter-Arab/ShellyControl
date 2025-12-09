@@ -58,11 +58,16 @@ class AddDeviceActivity : AppCompatActivity() {
             id = UUID.randomUUID().toString(),
             name = name,
             ipAddress = ip,
-            port = port
+            port = port,
+            isOn = false
         )
 
-        repository.addDevice(device)
-        Toast.makeText(this, R.string.device_added, Toast.LENGTH_SHORT).show()
-        finish()
+        val isCreated = repository.addDevice(device)
+        if (isCreated) {
+            Toast.makeText(this, R.string.device_added, Toast.LENGTH_SHORT).show()
+            finish()
+        } else {
+            Toast.makeText(this, R.string.device_conflict, Toast.LENGTH_LONG).show()
+        }
     }
 }

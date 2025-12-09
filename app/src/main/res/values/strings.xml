@@ -9,6 +9,7 @@
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
     <string name="device_added">Device Added</string>
+    <string name="device_conflict">Device with this ip address already exists</string>
     <string name="error_empty_fields">Please fill all fields</string>
     <string name="state_changed_on">Switched ON</string>
     <string name="state_changed_off">Switched OFF</string>

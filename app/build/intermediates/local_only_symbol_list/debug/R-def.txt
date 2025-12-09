@@ -10,6 +10,7 @@ color on_surface
 color surface
 color white
 drawable ic_app_icon
+drawable ic_delete
 id btnAdd
 id btnCancel
 id container
@@ -33,6 +34,7 @@ string cancel
 string dashboard_title
 string delete
 string device_added
+string device_conflict
 string device_name_hint
 string error_empty_fields
 string ip_address_hint

@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.shellycontrol.models.ShellyDevice
 
 class DeviceAdapter(
-    private var devices: List<ShellyDevice>,
+    private var devices: MutableList<ShellyDevice>,
     private val onDeviceClick: (ShellyDevice) -> Unit
 ) : RecyclerView.Adapter<DeviceAdapter.DeviceViewHolder>() {
 
@@ -22,7 +22,7 @@ class DeviceAdapter(
         fun bind(device: ShellyDevice) {
             tvDeviceName.text = device.name
             tvDeviceInfo.text = "${device.ipAddress}:${device.port}"
-            
+
             if (device.isOn) {
                 ivPower.setColorFilter(itemView.context.getColor(R.color.white))
             } else {
@@ -47,7 +47,18 @@ class DeviceAdapter(
     override fun getItemCount(): Int = devices.size
 
     fun updateData(newDevices: List<ShellyDevice>) {
-        devices = newDevices
+        devices = newDevices.toMutableList()
         notifyDataSetChanged()
+    }
+
+    fun getDeviceAt(position: Int): ShellyDevice {
+        return devices[position]
+    }
+
+    fun removeAt(position: Int) {
+        if (position < devices.size) {
+            devices.removeAt(position)
+            notifyItemRemoved(position)
+        }
     }
 }

@@ -5,5 +5,5 @@ data class ShellyDevice(
     val name: String,
     val ipAddress: String,
     val port: Int,
-    var isOn: Boolean = false
+    var isOn: Boolean
 )

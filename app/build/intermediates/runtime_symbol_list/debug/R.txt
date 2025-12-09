@@ -2999,6 +2999,7 @@ int drawable ic_call_decline 0x7f07008c
 int drawable ic_call_decline_low 0x7f07008d
 int drawable ic_clear_black_24 0x7f07008e
 int drawable ic_clock_black_24dp 0x7f07008f
+int drawable ic_delete 0x7f0700e5
 int drawable ic_keyboard_black_24dp 0x7f070090
 int drawable ic_m3_chip_check 0x7f070091
 int drawable ic_m3_chip_checked_circle 0x7f070092
@@ -3841,6 +3842,7 @@ int string clear_text_end_icon_content_description 0x7f0e0031
 int string dashboard_title 0x7f0e0032
 int string delete 0x7f0e0033
 int string device_added 0x7f0e0034
+int string device_conflict 0x7f0e00b5
 int string device_name_hint 0x7f0e0035
 int string error_a11y_label 0x7f0e0036
 int string error_empty_fields 0x7f0e0037

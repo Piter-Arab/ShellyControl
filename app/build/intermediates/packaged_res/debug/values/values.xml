@@ -16,6 +16,7 @@
     <string name="dashboard_title">Shelly Devices</string>
     <string name="delete">Delete</string>
     <string name="device_added">Device Added</string>
+    <string name="device_conflict">Device with this ip address already exists</string>
     <string name="device_name_hint">Device Name</string>
     <string name="error_empty_fields">Please fill all fields</string>
     <string name="ip_address_hint">IP Address</string>
