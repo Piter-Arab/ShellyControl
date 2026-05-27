@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+
     <application
         android:allowBackup="true"
         android:icon="@drawable/ic_app_icon"
@@ -24,6 +29,12 @@
             android:name=".AddDeviceActivity"
             android:exported="false"
             android:label="@string/add_device_title"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".BluetoothAddDeviceActivity"
+            android:exported="false"
+            android:label="Add Device via Bluetooth"
             android:parentActivityName=".MainActivity" />
             
     </application>

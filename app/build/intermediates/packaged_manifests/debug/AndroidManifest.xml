@@ -8,6 +8,10 @@
         android:minSdkVersion="24"
         android:targetSdkVersion="34" />
 
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
     <permission
         android:name="com.example.shellycontrol.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
@@ -38,6 +42,11 @@
             android:name="com.example.shellycontrol.AddDeviceActivity"
             android:exported="false"
             android:label="@string/add_device_title"
+            android:parentActivityName="com.example.shellycontrol.MainActivity" />
+        <activity
+            android:name="com.example.shellycontrol.BluetoothAddDeviceActivity"
+            android:exported="false"
+            android:label="Add Device via Bluetooth"
             android:parentActivityName="com.example.shellycontrol.MainActivity" />
 
         <provider

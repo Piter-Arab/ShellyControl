@@ -17,6 +17,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var rvDevices: RecyclerView
     private lateinit var fabAdd: FloatingActionButton
+    private lateinit var fabAddBluetooth: FloatingActionButton
     private lateinit var tvEmpty: TextView
     private lateinit var adapter: DeviceAdapter
     private lateinit var repository: DeviceRepository
@@ -30,6 +31,7 @@ class MainActivity : AppCompatActivity() {
 
         rvDevices = findViewById(R.id.rvDevices)
         fabAdd = findViewById(R.id.fabAdd)
+        fabAddBluetooth = findViewById(R.id.fabAddBluetooth)
         tvEmpty = findViewById(R.id.tvEmpty)
 
         adapter = DeviceAdapter(mutableListOf()) { device ->
@@ -43,6 +45,11 @@ class MainActivity : AppCompatActivity() {
 
         fabAdd.setOnClickListener {
             val intent = Intent(this, AddDeviceActivity::class.java)
+            startActivity(intent)
+        }
+
+        fabAddBluetooth.setOnClickListener {
+            val intent = Intent(this, BluetoothAddDeviceActivity::class.java)
             startActivity(intent)
         }
     }

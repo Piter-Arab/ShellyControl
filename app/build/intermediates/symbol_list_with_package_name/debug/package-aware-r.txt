@@ -3185,6 +3185,8 @@ id bounceEnd
 id bounceStart
 id btnAdd
 id btnCancel
+id btnConnect
+id btnScan
 id buttonPanel
 id cache_measures
 id callMeasure
@@ -3268,11 +3270,14 @@ id enterAlways
 id enterAlwaysCollapsed
 id etDeviceName
 id etIpAddress
+id etPassword
 id etPort
+id etSsid
 id exitUntilCollapsed
 id expand_activities_button
 id expanded_menu
 id fabAdd
+id fabAddBluetooth
 id fade
 id fill
 id fill_horizontal
@@ -3458,6 +3463,7 @@ id right_icon
 id right_side
 id rounded
 id row_index_key
+id rvBluetoothDevices
 id rvDevices
 id save_non_transition_alpha
 id save_overlay_view
@@ -3708,6 +3714,7 @@ layout abc_search_view
 layout abc_select_dialog_material
 layout abc_tooltip
 layout activity_add_device
+layout activity_bluetooth_add_device
 layout activity_main
 layout custom_dialog
 layout design_bottom_navigation_item
@@ -3727,6 +3734,7 @@ layout design_text_input_end_icon
 layout design_text_input_start_icon
 layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
+layout item_bluetooth_device
 layout item_device
 layout m3_alert_dialog
 layout m3_alert_dialog_actions
